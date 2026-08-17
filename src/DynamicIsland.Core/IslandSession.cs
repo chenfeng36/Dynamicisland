@@ -85,9 +85,7 @@ public sealed class IslandSession
             var title = _windows.GetWindowTitle(entry.Handle);
             if (!string.IsNullOrEmpty(title) && title != entry.Title)
             {
-                Entries.TryAdd(
-                    new WindowInfo(entry.Handle, title, "Unknown", entry.ProcessName, entry.ProcessPath, true, false),
-                    entry.AddedAt);
+                Entries.UpdateTitle(entry.Handle, title);
             }
         }
     }

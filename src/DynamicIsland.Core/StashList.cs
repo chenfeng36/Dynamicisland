@@ -45,10 +45,22 @@ public sealed class StashList
         return entry is not null && _entries.Remove(entry);
     }
 
+    /// <summary>Updates an entry's title in place, preserving its position and added time.</summary>
+    public bool UpdateTitle(IntPtr handle, string title)
+    {
+        var index = _entries.FindIndex(e => e.Handle == handle);
+        if (index < 0 || _entries[index].Title == title)
+        {
+            return false;
+        }
+
+        _entries[index] = _entries[index] with { Title = title };
+        return true;
+    }
+
     /// <summary>Removes every entry matching the predicate; returns how many were removed.</summary>
     public int RemoveWhere(Func<StashedWindow, bool> predicate) =>
         _entries.RemoveAll(e => predicate(e));
 
     public void Clear() => _entries.Clear();
 }
-

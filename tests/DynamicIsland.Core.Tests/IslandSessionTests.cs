@@ -171,4 +171,22 @@ public class IslandSessionTests
 
         Assert.Equal("New title", session.Entries.Snapshot[0].Title);
     }
+
+    [Fact]
+    public void Refresh_preserves_order_when_titles_change()
+    {
+        var windows = new FakeWindowController
+        {
+            TitleLookup = handle => handle == (IntPtr)1 ? "A renamed" : "B",
+        };
+        var session = Session(windows);
+        windows.Foreground = Info(1, "A");
+        session.StashForeground();
+        windows.Foreground = Info(2, "B");
+        session.StashForeground();
+
+        session.Refresh();
+
+        Assert.Equal(new[] { "B", "A renamed" }, session.Entries.Snapshot.Select(e => e.Title));
+    }
 }

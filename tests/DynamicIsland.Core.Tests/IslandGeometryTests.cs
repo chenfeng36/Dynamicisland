@@ -46,5 +46,11 @@ public class IslandGeometryTests
         Assert.False(IslandGeometry.IsInRevealZone(new Point(100, 400), WorkArea));
         Assert.False(IslandGeometry.IsInRevealZone(new Point(20, 2), WorkArea));
     }
-}
 
+    [Fact]
+    public void Reveal_zone_centers_on_a_custom_island_position()
+    {
+        Assert.True(IslandGeometry.IsInRevealZone(new Point(400, 2), WorkArea, centerX: 400));
+        Assert.False(IslandGeometry.IsInRevealZone(new Point(720, 2), WorkArea, centerX: 400));
+    }
+}

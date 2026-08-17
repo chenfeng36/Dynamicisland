@@ -21,12 +21,11 @@ public static class IslandGeometry
         return rect with { X = x, Y = y };
     }
 
-    public static bool IsInRevealZone(Point point, Rect workArea)
+    public static bool IsInRevealZone(Point point, Rect workArea, double? centerX = null)
     {
-        var center = workArea.Left + workArea.Width / 2;
+        var center = centerX ?? workArea.Left + workArea.Width / 2;
         var horizontalHit = Math.Abs(point.X - center) <= RevealZoneWidth / 2;
         var verticalHit = point.Y >= workArea.Top && point.Y <= workArea.Top + RevealZoneDepth;
         return horizontalHit && verticalHit;
     }
 }
-
