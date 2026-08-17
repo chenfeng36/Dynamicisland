@@ -1,0 +1,19 @@
+# Build output
+bin/
+obj/
+[Bb]in/
+[Oo]bj/
+
+# Visual Studio / Rider
+.vs/
+.idea/
+*.user
+*.suo
+
+# Test results
+TestResults/
+*.trx
+
+# Local scratch (issue tracker files are committed; drafts are not)
+.scratch/**/tmp/
+
