@@ -48,6 +48,10 @@ internal sealed class TrayIconManager : IDisposable
 
     public event Action? ExitRequested;
 
+    /// <summary>Shows a transient warning balloon from the tray icon.</summary>
+    public void Notify(string title, string message) =>
+        _notifyIcon.ShowBalloonTip(5000, title, message, ToolTipIcon.Warning);
+
     public void Dispose()
     {
         _notifyIcon.Visible = false;
@@ -76,4 +80,3 @@ internal sealed class TrayIconManager : IDisposable
         }
     }
 }
-

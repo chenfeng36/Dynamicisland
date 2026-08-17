@@ -22,10 +22,6 @@
             MouseLeftButtonDown="OnMouseLeftButtonDown"
             MouseMove="OnMouseMove"
             MouseLeftButtonUp="OnMouseLeftButtonUp">
-        <Border.Effect>
-            <DropShadowEffect BlurRadius="16" ShadowDepth="0" Opacity="0.5" Color="0xFF000000"/>
-        </Border.Effect>
-
         <Grid Margin="14,0">
             <!-- Collapsed capsule: horizontal icon strip -->
             <StackPanel x:Name="CollapsedPanel"

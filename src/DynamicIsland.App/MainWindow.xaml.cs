@@ -33,6 +33,7 @@ public partial class MainWindow : Window
     private AppSettings _settings;
     private IslandSession? _session;
     private HwndSource? _source;
+    private bool _acrylicApplied;
 
     private bool _expanded;
     private bool _dragging;
@@ -80,20 +81,28 @@ public partial class MainWindow : Window
     /// <summary>Allows the tray to force the window closed when the app exits.</summary>
     public bool AllowClose { get; set; }
 
-    public event Action? AutoHideSettingsChanged;
-
-    public void Attach(IslandSession session)
+    /// <summary>
+    /// Wires the session and registers the global hotkey. Returns false when the
+    /// hotkey could not be registered (for example another app already owns it).
+    /// </summary>
+    public bool Attach(IslandSession session)
     {
         _session = session;
         _source = (HwndSource)PresentationSource.FromVisual(this)!;
         _source.AddHook(WndProc);
-        NativeMethods.RegisterHotKey(
+        if (!_acrylicApplied)
+        {
+            _acrylicApplied = AcrylicGlass.Apply(_source.Handle);
+        }
+
+        var registered = NativeMethods.RegisterHotKey(
             _source.Handle,
             HotkeyId,
             NativeMethods.MOD_CONTROL | NativeMethods.MOD_ALT,
             NativeMethods.VK_D);
         _refreshTimer.Start();
         UpdateUi();
+        return registered;
     }
 
     public void ToggleIslandVisibility()
@@ -125,8 +134,6 @@ public partial class MainWindow : Window
         {
             Reveal();
         }
-
-        AutoHideSettingsChanged?.Invoke();
     }
 
     protected override void OnClosing(CancelEventArgs e)
@@ -156,23 +163,13 @@ public partial class MainWindow : Window
     private void OnLoaded(object sender, RoutedEventArgs e)
     {
         var workArea = WorkArea();
-        if (_settings.X == 0 && _settings.Y == 0)
-        {
-            var position = IslandGeometry.DefaultPosition(
-                workArea,
-                new Size(Width, Height),
-                topMargin: 8);
-            Left = position.X;
-            Top = position.Y;
-        }
-        else
-        {
-            var clamped = IslandGeometry.Clamp(
-                new CoreRect(_settings.X, _settings.Y, Width, Height),
-                workArea);
-            Left = clamped.X;
-            Top = clamped.Y;
-        }
+        var position = IslandGeometry.InitialPosition(
+            _settings,
+            workArea,
+            new Size(Width, Height),
+            topMargin: 8);
+        Left = position.X;
+        Top = position.Y;
 
         UpdateUi();
     }

@@ -8,13 +8,15 @@ public sealed record AppSettings
 {
     public static AppSettings Default { get; } = new() { AutoHideEnabled = true };
 
-    /// <summary>Capsule X in screen coordinates. 0 means "not yet positioned".</summary>
+    /// <summary>Capsule X in screen coordinates. Null means "not yet positioned".</summary>
     [JsonPropertyName("x")]
-    public double X { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public double? X { get; init; }
 
-    /// <summary>Capsule Y in screen coordinates. 0 means "not yet positioned".</summary>
+    /// <summary>Capsule Y in screen coordinates. Null means "not yet positioned".</summary>
     [JsonPropertyName("y")]
-    public double Y { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public double? Y { get; init; }
 
     [JsonPropertyName("autoHideEnabled")]
     public bool AutoHideEnabled { get; init; }
@@ -63,4 +65,3 @@ public sealed class SettingsStore
         File.WriteAllText(path, json);
     }
 }
-

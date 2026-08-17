@@ -38,6 +38,22 @@ public class IslandSessionTests
     }
 
     [Fact]
+    public void Stash_does_not_add_entry_when_minimize_fails()
+    {
+        var windows = new FakeWindowController
+        {
+            Foreground = Info(1),
+            MinimizeSucceeds = false,
+        };
+        var session = Session(windows);
+
+        var stashed = session.StashForeground();
+
+        Assert.False(stashed);
+        Assert.Empty(session.Entries.Snapshot);
+    }
+
+    [Fact]
     public void Stash_does_nothing_when_there_is_no_foreground_window()
     {
         var windows = new FakeWindowController { Foreground = null };

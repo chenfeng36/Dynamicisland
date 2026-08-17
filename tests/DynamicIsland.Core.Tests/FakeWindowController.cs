@@ -11,10 +11,15 @@ public sealed class FakeWindowController : IWindowController
     public List<IntPtr> Closed { get; } = [];
     public Func<IntPtr, bool> IsAlive { get; set; } = _ => true;
     public Func<IntPtr, string>? TitleLookup { get; set; }
+    public bool MinimizeSucceeds { get; set; } = true;
 
     public WindowInfo? GetForegroundWindow() => Foreground;
 
-    public void Minimize(IntPtr handle) => Minimized.Add(handle);
+    public bool Minimize(IntPtr handle)
+    {
+        Minimized.Add(handle);
+        return MinimizeSucceeds;
+    }
 
     public void Restore(IntPtr handle) => Restored.Add(handle);
 
@@ -29,4 +34,3 @@ public sealed class FakeWindowController : IWindowController
 
     public IntPtr GetWindowIcon(string processPath) => IntPtr.Zero;
 }
-

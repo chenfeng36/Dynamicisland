@@ -8,7 +8,8 @@ public interface IWindowController
 {
     WindowInfo? GetForegroundWindow();
 
-    void Minimize(IntPtr handle);
+    /// <summary>Minimizes the window. Returns false when the call failed.</summary>
+    bool Minimize(IntPtr handle);
 
     void Restore(IntPtr handle);
 
@@ -23,4 +24,3 @@ public interface IWindowController
     /// <summary>Extracts the small application icon for an executable path.</summary>
     IntPtr GetWindowIcon(string processPath);
 }
-

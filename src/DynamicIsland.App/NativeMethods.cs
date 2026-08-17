@@ -16,7 +16,7 @@ internal static partial class NativeMethods
     internal const uint MOD_CONTROL = 0x0002;
     internal const uint VK_D = 0x44;
     internal const uint SHGFI_ICON = 0x100;
-    internal const uint SHGFI_SMALLICON = 0x1;
+    internal const uint SHGFI_LARGEICON = 0x0;
 
     [DllImport("user32.dll")]
     internal static extern IntPtr GetForegroundWindow();
@@ -89,6 +89,11 @@ internal static partial class NativeMethods
     [return: MarshalAs(UnmanagedType.Bool)]
     internal static extern bool DeleteObject(IntPtr obj);
 
+    [DllImport("user32.dll")]
+    internal static extern int SetWindowCompositionAttribute(
+        IntPtr hwnd,
+        ref WindowCompositionAttributeData data);
+
     [StructLayout(LayoutKind.Sequential)]
     internal struct POINT
     {
@@ -107,5 +112,36 @@ internal static partial class NativeMethods
         [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 80)]
         public string szTypeName;
     }
-}
 
+    internal enum AccentState
+    {
+        Disabled = 0,
+        Gradient = 1,
+        TransparentGradient = 2,
+        BlurBehind = 3,
+        AcrylicBlurBehind = 4,
+        InvalidState = 5,
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    internal struct AccentPolicy
+    {
+        public AccentState AccentState;
+        public int AccentFlags;
+        public int GradientColor;
+        public int AnimationId;
+    }
+
+    internal enum WindowCompositionAttribute
+    {
+        WCA_ACCENT_POLICY = 19,
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    internal struct WindowCompositionAttributeData
+    {
+        public WindowCompositionAttribute Attribute;
+        public IntPtr Data;
+        public int SizeOfData;
+    }
+}

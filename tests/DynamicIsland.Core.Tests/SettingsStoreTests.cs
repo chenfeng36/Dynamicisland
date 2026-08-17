@@ -53,5 +53,23 @@ public class SettingsStoreTests : IDisposable
     {
         Assert.True(AppSettings.Default.AutoHideEnabled);
     }
-}
 
+    [Fact]
+    public void Explicit_zero_position_survives_round_trip()
+    {
+        var store = new SettingsStore();
+        var settings = new AppSettings { X = 0, Y = 0, AutoHideEnabled = true };
+
+        store.Save(SettingsPath(), settings);
+        var loaded = new SettingsStore().Load(SettingsPath());
+
+        Assert.Equal(settings, loaded);
+    }
+
+    [Fact]
+    public void Default_settings_have_no_position()
+    {
+        Assert.Null(AppSettings.Default.X);
+        Assert.Null(AppSettings.Default.Y);
+    }
+}

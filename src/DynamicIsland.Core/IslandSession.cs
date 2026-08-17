@@ -28,7 +28,11 @@ public sealed class IslandSession
             return false;
         }
 
-        _windows.Minimize(foreground.Handle);
+        if (!_windows.Minimize(foreground.Handle))
+        {
+            return false;
+        }
+
         Entries.TryAdd(foreground, _now());
         return true;
     }

@@ -31,7 +31,7 @@ internal sealed class Win32WindowController : IWindowController
             IsToolWindow: (exStyle & NativeMethods.WS_EX_TOOLWINDOW) != 0);
     }
 
-    public void Minimize(IntPtr handle) => NativeMethods.ShowWindowAsync(handle, NativeMethods.SW_MINIMIZE);
+    public bool Minimize(IntPtr handle) => NativeMethods.ShowWindowAsync(handle, NativeMethods.SW_MINIMIZE);
 
     public void Restore(IntPtr handle) => NativeMethods.ShowWindowAsync(handle, NativeMethods.SW_RESTORE);
 
@@ -57,7 +57,7 @@ internal sealed class Win32WindowController : IWindowController
             0,
             ref info,
             size,
-            NativeMethods.SHGFI_ICON | NativeMethods.SHGFI_SMALLICON);
+            NativeMethods.SHGFI_ICON | NativeMethods.SHGFI_LARGEICON);
         return result == IntPtr.Zero ? IntPtr.Zero : info.hIcon;
     }
 

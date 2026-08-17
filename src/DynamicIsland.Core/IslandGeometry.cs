@@ -14,6 +14,24 @@ public static class IslandGeometry
             workArea.Left + (workArea.Width - capsuleSize.Width) / 2,
             workArea.Top + topMargin);
 
+    /// <summary>
+    /// Resolves the capsule's startup position: the persisted position when one
+    /// exists (clamped into the work area), otherwise the default top-center spot.
+    /// An explicitly saved (0, 0) is a real position, not a sentinel.
+    /// </summary>
+    public static Point InitialPosition(AppSettings settings, Rect workArea, Size capsuleSize, double topMargin)
+    {
+        if (settings.X is null || settings.Y is null)
+        {
+            return DefaultPosition(workArea, capsuleSize, topMargin);
+        }
+
+        var clamped = Clamp(
+            new Rect(settings.X.Value, settings.Y.Value, capsuleSize.Width, capsuleSize.Height),
+            workArea);
+        return new Point(clamped.X, clamped.Y);
+    }
+
     public static Rect Clamp(Rect rect, Rect workArea)
     {
         var x = Math.Clamp(rect.X, workArea.Left, Math.Max(workArea.Left, workArea.Right - rect.Width));

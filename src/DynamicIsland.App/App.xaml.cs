@@ -24,15 +24,21 @@ public partial class App : Application
         var controller = new Win32WindowController();
         var icons = new IconCache(controller);
 
-        _window = new MainWindow(icons, new SettingsStore(), settingsPath, settings);
-        _window.Show();
-        var selfHandle = new WindowInteropHelper(_window).Handle;
-        _window.Attach(new IslandSession(controller, selfHandle));
-
         _tray = new TrayIconManager(settings.AutoHideEnabled);
-        _tray.ToggleIslandRequested += () => _window.ToggleIslandVisibility();
-        _tray.AutoHideChanged += enabled => _window.SetAutoHideEnabled(enabled);
+        var window = new MainWindow(icons, new SettingsStore(), settingsPath, settings);
+        _window = window;
+        _tray.ToggleIslandRequested += () => window.ToggleIslandVisibility();
+        _tray.AutoHideChanged += enabled => window.SetAutoHideEnabled(enabled);
         _tray.ExitRequested += RequestExit;
+
+        window.Show();
+        var selfHandle = new WindowInteropHelper(window).Handle;
+        if (!window.Attach(new IslandSession(controller, selfHandle)))
+        {
+            _tray.Notify(
+                "DynamicIsland — 热键注册失败",
+                "Ctrl+Alt+D 可能已被其他程序占用，收纳快捷键不可用。");
+        }
     }
 
     protected override void OnExit(ExitEventArgs e)
