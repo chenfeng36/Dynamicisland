@@ -1,0 +1,50 @@
+using DynamicIsland.Core;
+
+namespace DynamicIsland.Core.Tests;
+
+public class IslandGeometryTests
+{
+    private static readonly Rect WorkArea = new(0, 0, 1440, 852);
+
+    [Fact]
+    public void Default_position_centers_capsule_at_top_of_work_area()
+    {
+        var position = IslandGeometry.DefaultPosition(WorkArea, capsuleSize: new Size(300, 36), topMargin: 8);
+
+        Assert.Equal(570, position.X);
+        Assert.Equal(8, position.Y);
+    }
+
+    [Fact]
+    public void Clamp_keeps_capsule_fully_inside_work_area()
+    {
+        var clamped = IslandGeometry.Clamp(
+            new Rect(2000, -50, 300, 36),
+            WorkArea);
+
+        Assert.Equal(WorkArea.Right - 300, clamped.X);
+        Assert.Equal(WorkArea.Top, clamped.Y);
+    }
+
+    [Fact]
+    public void Clamp_leaves_in_bounds_position_untouched()
+    {
+        var original = new Rect(400, 120, 300, 36);
+
+        Assert.Equal(original, IslandGeometry.Clamp(original, WorkArea));
+    }
+
+    [Fact]
+    public void Top_center_reveal_zone_contains_top_edge_point_near_center()
+    {
+        Assert.True(IslandGeometry.IsInRevealZone(new Point(720, 2), WorkArea));
+    }
+
+    [Fact]
+    public void Reveal_zone_rejects_point_far_from_top_center()
+    {
+        Assert.False(IslandGeometry.IsInRevealZone(new Point(100, 400), WorkArea));
+        Assert.False(IslandGeometry.IsInRevealZone(new Point(20, 2), WorkArea));
+    }
+}
+

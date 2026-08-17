@@ -4,6 +4,9 @@ obj/
 [Bb]in/
 [Oo]bj/
 
+# NuGet package cache
+.packages/
+
 # Visual Studio / Rider
 .vs/
 .idea/
@@ -16,4 +19,3 @@ TestResults/
 
 # Local scratch (issue tracker files are committed; drafts are not)
 .scratch/**/tmp/
-
