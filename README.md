@@ -9,6 +9,26 @@ Windows 11 桌面灵动岛：按 `Ctrl+Alt+D` 把前台窗口收进屏幕顶部�
 
 ## 运行
 
+### 方式一：双击 `run.bat`（推荐）
+
+在文件资源管理器中双击项目根目录的 [run.bat](run.bat)，或打开命令提示符执行：
+
+```bat
+D:\DynamicIsland\run.bat
+```
+
+该脚本会自动定位 SDK、设置环境变量并切到项目目录，从任何位置运行都可以。
+
+### 方式二：手动命令
+
+先把命令行切到项目目录（必须，否则会报“路径不存在”）：
+
+```powershell
+cd D:\DynamicIsland
+```
+
+再执行：
+
 ```powershell
 $env:DOTNET_ROOT = "$env:LOCALAPPDATA\Microsoft\dotnet"
 $env:NUGET_PACKAGES = "D:\DynamicIsland\.packages"
@@ -40,4 +60,3 @@ $env:NUGET_PACKAGES = "D:\DynamicIsland\.packages"
 - `src/DynamicIsland.App` — WPF 界面与 Win32 实现
 - `tests/DynamicIsland.Core.Tests` — xUnit 单元测试（假窗口控制器）
 - `.scratch/dynamic-island/spec.md` — 需求规格
-
